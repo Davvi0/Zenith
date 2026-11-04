@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#293F4B">
+  <meta name="description" content="Agende sua consulta na Zenith Clínica Neurológica.">
+  <title>Agendar consulta | Zenith — Clínica Neurológica</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../static/css/style.css?v=2">
+  <link rel="stylesheet" href="../static/css/app.css">
+  <script src="../static/js/main.js" defer></script>
+  <script src="../static/js/zenith-app.js" defer></script>
+  <script src="../static/js/agendar.js" defer></script>
+</head>
+<body class="contact-page">
+
+  <header class="site-header">
+    <a class="brand" href="../index.html" aria-label="Zenith — página inicial">
+      <img src="../static/img/logo.png" alt="Zenith Clínica Neurológica">
+    </a>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menu" aria-controls="navigation" aria-expanded="false"><span></span><span></span></button>
+    <nav class="navigation" id="navigation" aria-label="Navegação principal">
+      <a class="nav-link" href="../index.html#sobre">A clínica</a>
+      <a class="nav-link" href="especialidades.html">Especialidades</a>
+      <a class="nav-link" href="medicos.html">Profissionais</a>
+      <a class="nav-link" href="contato.html">Contato</a>
+      <a class="nav-link" href="paciente.html">Área do paciente</a>
+      <a class="nav-link nav-contact active" href="agendar.html" aria-current="page">Agendar consulta</a>
+    </nav>
+  </header>
+
+  <main class="app-main" id="conteudo">
+    <div class="app-head">
+      <h1>Agende sua <em>consulta.</em></h1>
+      <p>Escolha o atendimento, o dia e o horário. Você recebe a confirmação na hora e pode acompanhar, remarcar ou cancelar pela área do paciente.</p>
+    </div>
+
+    <div id="zAuth" hidden></div>
+
+    <div id="zWizard" hidden>
+      <ol class="z-steps" id="zSteps">
+        <li data-s="1"><b>1</b>Atendimento</li>
+        <li data-s="2"><b>2</b>Data</li>
+        <li data-s="3"><b>3</b>Horário</li>
+        <li data-s="4"><b>4</b>Seus dados</li>
+        <li data-s="5"><b>5</b>Confirmar</li>
+      </ol>
+
+      <div class="z-card">
+        <section class="z-pane" data-p="1">
+          <h2>Qual atendimento você procura?</h2>
+          <p class="z-sub">Os valores são os vigentes hoje e ficam registrados no seu agendamento.</p>
+          <div class="z-options" id="zServicos"><div class="z-empty">Carregando…</div></div>
+        </section>
+
+        <section class="z-pane" data-p="2">
+          <h2>Para qual dia?</h2>
+          <p class="z-sub">Atendemos em dias úteis. Escolha um atalho ou digite uma data.</p>
+          <span class="z-label">Próximos dias disponíveis</span>
+          <div class="z-chips" id="zDias"></div>
+          <div class="form-field" style="max-width:240px;margin-top:22px">
+            <label for="zData">Outra data</label>
+            <input id="zData" type="date">
+          </div>
+        </section>
+
+        <section class="z-pane" data-p="3">
+          <h2>Qual horário?</h2>
+          <p class="z-sub" id="zDataTxt"></p>
+          <div id="zHorarios"></div>
+        </section>
+
+        <section class="z-pane" data-p="4">
+          <h2>Confirme seus dados</h2>
+          <p class="z-sub">Usaremos estes dados apenas para falar sobre este agendamento. Não informe dados de saúde aqui.</p>
+          <div class="form-grid">
+            <div class="form-field"><label for="zNome">Nome completo *</label><input id="zNome" autocomplete="name"></div>
+            <div class="form-field"><label for="zTel">WhatsApp com DDD *</label><input id="zTel" type="tel" inputmode="tel" autocomplete="tel" placeholder="(00) 00000-0000"></div>
+          </div>
+        </section>
+
+        <section class="z-pane" data-p="5">
+          <h2>Tudo certo?</h2>
+          <p class="z-sub">Revise antes de confirmar.</p>
+          <ul class="z-resumo" id="zResumo"></ul>
+          <p class="z-sub" id="zRegra"></p>
+        </section>
+
+        <section class="z-pane" data-p="ok">
+          <h2>Consulta agendada ✓</h2>
+          <ul class="z-resumo" id="zResumoOk"></ul>
+          <div class="z-row">
+            <a class="z-btn" href="paciente.html">Ver meus agendamentos</a>
+            <button class="z-btn ghost" type="button" id="zNovo">Agendar outra consulta</button>
+          </div>
+        </section>
+
+        <div id="zMsg" class="z-msg" role="status" aria-live="polite"></div>
+        <div class="z-nav" id="zNav">
+          <button class="z-btn ghost" type="button" id="zVoltar">Voltar</button>
+          <button class="z-btn" type="button" id="zAvancar">Continuar</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <a class="brand" href="../index.html" aria-label="Zenith — página inicial"><img src="../static/img/logo.png" alt="Zenith Clínica Neurológica"></a>
+    <span>© <span id="year"></span> Zenith Clínica Neurológica</span>
+    <a href="#conteudo">Voltar ao topo ↑</a>
+  </footer>
+</body>
+</html>

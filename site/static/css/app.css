@@ -1,0 +1,640 @@
+/* Zenith | estilos das páginas com banco de dados: agendar, paciente e admin.
+   Usa as variáveis e os componentes de style.css (cores, .button, .form-field...). */
+
+.app-main {
+  padding: 150px max(5vw, calc((100vw - var(--width)) / 2)) 90px;
+  min-height: 80vh
+}
+
+.app-head {
+  max-width: 720px;
+  margin-bottom: 34px
+}
+
+.app-head h1 {
+  margin: 0 0 14px;
+  font: 600 clamp(34px, 5vw, 56px)/1.08 Manrope, sans-serif;
+  letter-spacing: -.06em
+}
+
+.app-head h1 em {
+  color: var(--teal);
+  font-style: normal
+}
+
+.app-head p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.8
+}
+
+.z-card {
+  padding: clamp(22px, 3.5vw, 40px);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 18px 55px #293f4b0a
+}
+
+.z-card+.z-card {
+  margin-top: 22px
+}
+
+.z-card h2,
+.z-card h3 {
+  margin: 0 0 8px;
+  font: 600 24px Manrope, sans-serif;
+  letter-spacing: -.04em
+}
+
+.z-sub {
+  margin: 0 0 24px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7
+}
+
+.z-narrow {
+  max-width: 520px;
+  margin: 0 auto
+}
+
+.z-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center
+}
+
+.z-row.between {
+  justify-content: space-between
+}
+
+.z-grid2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px
+}
+
+.z-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--slate);
+  color: #fff;
+  font: 700 12px "DM Sans", sans-serif;
+  cursor: pointer;
+  transition: background .25s, transform .25s, opacity .25s
+}
+
+.z-btn:hover {
+  background: var(--teal)
+}
+
+.z-btn:disabled {
+  opacity: .45;
+  cursor: not-allowed
+}
+
+.z-btn.ghost {
+  background: transparent;
+  color: var(--slate);
+  border: 1px solid var(--line)
+}
+
+.z-btn.ghost:hover {
+  background: var(--ice)
+}
+
+.z-btn.danger {
+  background: #fff;
+  color: #b84040;
+  border: 1px solid #e8c9c9
+}
+
+.z-btn.danger:hover {
+  background: #fbeeee
+}
+
+.z-btn.small {
+  min-height: 34px;
+  padding: 0 14px;
+  font-size: 11px
+}
+
+.z-link {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--teal);
+  font: 600 12px "DM Sans", sans-serif;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer
+}
+
+.z-msg {
+  margin: 14px 0 0;
+  font-size: 12px;
+  line-height: 1.6;
+  min-height: 0
+}
+
+.z-msg:empty {
+  display: none
+}
+
+.z-msg.ok {
+  color: #16744a
+}
+
+.z-msg.err {
+  color: #b84040
+}
+
+/* abas */
+.z-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 26px;
+  padding: 5px;
+  border-radius: 999px;
+  background: var(--ice);
+  width: fit-content;
+  max-width: 100%
+}
+
+.z-tab {
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #52666f;
+  font: 700 12px "DM Sans", sans-serif;
+  cursor: pointer;
+  transition: all .2s
+}
+
+.z-tab.on {
+  background: var(--slate);
+  color: #fff
+}
+
+/* etapas do agendamento */
+.z-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 28px;
+  padding: 0;
+  list-style: none
+}
+
+.z-steps li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px 7px 8px;
+  border-radius: 999px;
+  background: var(--ice);
+  color: #7d8f95;
+  font-size: 11px;
+  font-weight: 700
+}
+
+.z-steps li b {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #fff;
+  font-size: 10px
+}
+
+.z-steps li.on {
+  background: var(--slate);
+  color: #fff
+}
+
+.z-steps li.on b {
+  background: var(--cyan);
+  color: var(--slate)
+}
+
+.z-steps li.done {
+  color: var(--teal)
+}
+
+.z-pane {
+  display: none
+}
+
+.z-pane.on {
+  display: block
+}
+
+/* opções (serviços) */
+.z-options {
+  display: grid;
+  gap: 12px
+}
+
+.z-option {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 18px 20px;
+  border: 1px solid #dbe5e8;
+  border-radius: 16px;
+  background: #f9fbfc;
+  color: var(--slate);
+  font-family: inherit;
+  cursor: pointer;
+  transition: border-color .2s, box-shadow .2s, background .2s
+}
+
+.z-option:hover {
+  border-color: var(--cyan)
+}
+
+.z-option.on {
+  border-color: var(--teal);
+  background: #fff;
+  box-shadow: 0 0 0 4px #08bed31c
+}
+
+.z-option strong {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font: 600 16px Manrope, sans-serif
+}
+
+.z-option span {
+  display: block;
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6
+}
+
+/* dias e horários */
+.z-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px
+}
+
+.z-chip {
+  min-width: 78px;
+  padding: 11px 14px;
+  border: 1px solid #dbe5e8;
+  border-radius: 14px;
+  background: #f9fbfc;
+  color: var(--slate);
+  font: 700 13px "DM Sans", sans-serif;
+  text-align: center;
+  cursor: pointer;
+  transition: all .2s
+}
+
+.z-chip small {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .06em
+}
+
+.z-chip:hover {
+  border-color: var(--cyan)
+}
+
+.z-chip.on {
+  background: var(--slate);
+  border-color: var(--slate);
+  color: #fff
+}
+
+.z-chip.on small {
+  color: #ffffffb0
+}
+
+.z-chip:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+  text-decoration: line-through
+}
+
+.z-label {
+  display: block;
+  margin: 24px 0 10px;
+  font-size: 11px;
+  font-weight: 700
+}
+
+.z-label:first-child {
+  margin-top: 0
+}
+
+.z-empty {
+  padding: 22px;
+  border: 1px dashed #cfdce0;
+  border-radius: 14px;
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center
+}
+
+.z-resumo {
+  margin: 0 0 22px;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden
+}
+
+.z-resumo li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 18px;
+  font-size: 13px
+}
+
+.z-resumo li+li {
+  border-top: 1px solid var(--line)
+}
+
+.z-resumo li span {
+  color: var(--muted)
+}
+
+.z-resumo li b {
+  text-align: right
+}
+
+.z-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 30px
+}
+
+/* lista de consultas */
+.z-list {
+  display: grid;
+  gap: 14px
+}
+
+.z-item {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fff
+}
+
+.z-item h4 {
+  margin: 0 0 4px;
+  font: 600 16px Manrope, sans-serif
+}
+
+.z-item p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px
+}
+
+.z-item .z-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center
+}
+
+.z-remarcar {
+  flex-basis: 100%;
+  padding-top: 16px;
+  border-top: 1px solid var(--line)
+}
+
+.z-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--ice);
+  color: var(--slate);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .06em
+}
+
+.z-badge.confirmado {
+  background: #e1f5f8;
+  color: #05798a
+}
+
+.z-badge.compareceu {
+  background: #e3f4ea;
+  color: #16744a
+}
+
+.z-badge.cancelado,
+.z-badge.faltou {
+  background: #fbeeee;
+  color: #b84040
+}
+
+/* tabelas do painel */
+.z-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fff
+}
+
+.z-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px
+}
+
+.z-table th {
+  padding: 12px 14px;
+  background: var(--ice);
+  text-align: left;
+  font-size: 10px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  white-space: nowrap
+}
+
+.z-table td {
+  padding: 11px 14px;
+  border-top: 1px solid var(--line);
+  vertical-align: middle
+}
+
+.z-table input,
+.z-table select {
+  min-height: 36px;
+  padding: 6px 10px;
+  border: 1px solid #dbe5e8;
+  border-radius: 9px;
+  background: #f9fbfc;
+  color: var(--slate);
+  font: 12px "DM Sans", sans-serif
+}
+
+.z-table input[type=checkbox] {
+  min-height: 0;
+  accent-color: var(--teal)
+}
+
+.z-table td.num {
+  text-align: right;
+  white-space: nowrap
+}
+
+.z-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 14px;
+  margin-bottom: 22px
+}
+
+.z-stat {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fff
+}
+
+.z-stat small {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase
+}
+
+.z-stat b {
+  display: block;
+  margin-top: 8px;
+  font: 600 26px Manrope, sans-serif;
+  letter-spacing: -.04em
+}
+
+.z-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-end;
+  margin-bottom: 18px
+}
+
+.z-toolbar .form-field {
+  min-width: 150px
+}
+
+.z-toast {
+  position: fixed;
+  z-index: 3000;
+  left: 50%;
+  bottom: 28px;
+  transform: translate(-50%, 30px);
+  max-width: min(92vw, 460px);
+  padding: 14px 22px;
+  border-radius: 14px;
+  background: var(--slate);
+  color: #fff;
+  font-size: 13px;
+  line-height: 1.5;
+  opacity: 0;
+  pointer-events: none;
+  transition: all .35s var(--ease, ease)
+}
+
+.z-toast.on {
+  opacity: 1;
+  transform: translate(-50%, 0)
+}
+
+.z-toast.err {
+  background: #8f2f2f
+}
+
+[hidden] {
+  display: none !important
+}
+
+@media (max-width: 700px) {
+  .app-main {
+    padding-top: 125px
+  }
+
+  .z-grid2 {
+    grid-template-columns: 1fr
+  }
+
+  .z-nav .z-btn {
+    flex: 1
+  }
+}
+/* Login com Google */
+
+.z-google-separator {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 17px 0;
+    color: #849099;
+    font-size: 12px;
+}
+
+.z-google-separator::before,
+.z-google-separator::after {
+    content: '';
+    height: 1px;
+    background: #e3e8e9;
+    flex: 1;
+}
+
+.z-google-button {
+    display: flex;
+    justify-content: center;
+    min-height: 42px;
+}
+
+#zGoogleExtra label {
+    display: block;
+    margin: 0 0 7px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+#zGoogleTel {
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 12px;
+    border: 1px solid #dce3e5;
+    border-radius: 8px;
+    font: inherit;
+}

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#293F4B">
+  <title>Área do paciente | Zenith — Clínica Neurológica</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../static/css/style.css?v=2">
+  <link rel="stylesheet" href="../static/css/app.css">
+  <script src="../static/js/main.js" defer></script>
+  <script src="../static/js/zenith-app.js" defer></script>
+  <script src="../static/js/paciente.js" defer></script>
+</head>
+<body class="contact-page">
+
+  <header class="site-header">
+    <a class="brand" href="../index.html" aria-label="Zenith — página inicial">
+      <img src="../static/img/logo.png" alt="Zenith Clínica Neurológica">
+    </a>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menu" aria-controls="navigation" aria-expanded="false"><span></span><span></span></button>
+    <nav class="navigation" id="navigation" aria-label="Navegação principal">
+      <a class="nav-link" href="../index.html#sobre">A clínica</a>
+      <a class="nav-link" href="especialidades.html">Especialidades</a>
+      <a class="nav-link" href="medicos.html">Profissionais</a>
+      <a class="nav-link" href="contato.html">Contato</a>
+      <a class="nav-link active" href="paciente.html" aria-current="page">Área do paciente</a>
+      <a class="nav-link nav-contact" href="agendar.html">Agendar consulta</a>
+    </nav>
+  </header>
+
+  <main class="app-main" id="conteudo">
+    <div id="zAuth" hidden></div>
+
+    <div id="zArea" hidden>
+      <div class="app-head">
+        <h1>Olá, <em id="zOla"></em></h1>
+        <p>Acompanhe suas consultas, remarque ou cancele com a antecedência combinada e mantenha seus dados de contato atualizados.</p>
+      </div>
+
+      <div class="z-tabs" role="tablist">
+        <button class="z-tab on" data-t="consultas" type="button">Minhas consultas</button>
+        <button class="z-tab" data-t="perfil" type="button">Meus dados</button>
+        <button class="z-tab" data-t="senha" type="button">Senha</button>
+      </div>
+
+      <section data-aba="consultas">
+        <div class="z-row between" style="margin-bottom:18px">
+          <h2 style="margin:0;font:600 22px Manrope;letter-spacing:-.04em">Próximas consultas</h2>
+          <a class="z-btn" href="agendar.html">Agendar nova consulta</a>
+        </div>
+        <div class="z-list" id="zProximas"></div>
+        <h2 style="margin:36px 0 18px;font:600 22px Manrope;letter-spacing:-.04em">Histórico</h2>
+        <div class="z-list" id="zHistorico"></div>
+      </section>
+
+      <section data-aba="perfil" hidden>
+        <div class="z-card z-narrow" style="margin:0">
+          <h3>Meus dados</h3>
+          <p class="z-sub">Estes dados são usados para identificar seus agendamentos.</p>
+          <div class="form-grid">
+            <div class="form-field full"><label for="zpNome">Nome completo</label><input id="zpNome"></div>
+            <div class="form-field full"><label for="zpTel">WhatsApp com DDD</label><input id="zpTel" type="tel" inputmode="tel"></div>
+            <div class="form-field full"><label for="zpEmail">E-mail de acesso</label><input id="zpEmail" disabled></div>
+          </div>
+          <button class="z-btn" id="zpSalvar" type="button" style="margin-top:20px">Salvar alterações</button>
+          <div id="zpMsg" class="z-msg"></div>
+        </div>
+      </section>
+
+      <section data-aba="senha" hidden>
+        <div class="z-card z-narrow" style="margin:0">
+          <h3>Trocar senha</h3>
+          <p class="z-sub">Use pelo menos 8 caracteres.</p>
+          <div class="form-grid">
+            <div class="form-field full"><label for="zsAtual">Senha atual</label><input id="zsAtual" type="password" autocomplete="current-password"></div>
+            <div class="form-field full"><label for="zsNova">Nova senha</label><input id="zsNova" type="password" autocomplete="new-password"></div>
+          </div>
+          <button class="z-btn" id="zsSalvar" type="button" style="margin-top:20px">Trocar senha</button>
+          <div id="zsMsg" class="z-msg"></div>
+        </div>
+      </section>
+
+      <p style="margin-top:34px"><button class="z-link" id="zSair" type="button">Sair da conta</button></p>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <a class="brand" href="../index.html" aria-label="Zenith — página inicial"><img src="../static/img/logo.png" alt="Zenith Clínica Neurológica"></a>
+    <span>© <span id="year"></span> Zenith Clínica Neurológica</span>
+    <a href="#conteudo">Voltar ao topo ↑</a>
+  </footer>
+</body>
+</html>

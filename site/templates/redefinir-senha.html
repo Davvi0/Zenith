@@ -1,0 +1,431 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#293F4B">
+  <title>Redefinir senha | Clínica Zenith</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --cyan: #08BED3;
+      --teal: #079bad;
+      --slate: #293F4B;
+      --ice: #EAF4F6;
+      --mist: #F4F8FA;
+      --white: #fff;
+      --muted: #65777e;
+      --line: rgba(41, 63, 75, .13);
+      --ease: cubic-bezier(.22, 1, .36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 28px 20px;
+      overflow-x: hidden;
+      position: relative;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(8,190,211,.13), transparent 32%),
+        radial-gradient(circle at 90% 85%, rgba(7,155,173,.10), transparent 30%),
+        var(--mist);
+      color: var(--slate);
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      border: 1px solid rgba(8,190,211,.12);
+      pointer-events: none;
+      animation: float 9s ease-in-out infinite;
+    }
+
+    body::before {
+      top: -150px;
+      right: -100px;
+    }
+
+    body::after {
+      bottom: -170px;
+      left: -110px;
+      width: 360px;
+      height: 360px;
+      animation-delay: -4s;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 440px;
+      padding: 42px;
+      position: relative;
+      z-index: 1;
+      background: rgba(255,255,255,.94);
+      border: 1px solid rgba(255,255,255,.9);
+      border-radius: 22px;
+      box-shadow:
+        0 25px 70px rgba(41,63,75,.10),
+        0 3px 12px rgba(41,63,75,.04);
+      animation: cardEnter .8s var(--ease) both;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin-bottom: 36px;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 13px;
+      color: white;
+      font-size: 24px;
+      font-weight: 500;
+      font-family: 'Manrope', sans-serif;
+      background: linear-gradient(135deg, var(--cyan), var(--teal));
+      box-shadow: 0 7px 18px rgba(8,190,211,.22);
+    }
+
+    .brand-name {
+      font-family: 'Manrope', sans-serif;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -.7px;
+      color: var(--slate);
+    }
+
+    .brand-name span {
+      color: var(--teal);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 13px;
+      color: var(--teal);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 19px;
+      height: 2px;
+      border-radius: 5px;
+      background: var(--cyan);
+    }
+
+    h1 {
+      margin: 0;
+      color: var(--slate);
+      font-family: 'Manrope', sans-serif;
+      font-size: clamp(25px, 5vw, 30px);
+      font-weight: 800;
+      letter-spacing: -1.2px;
+      line-height: 1.2;
+    }
+
+    .description {
+      margin: 13px 0 30px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    label {
+      display: block;
+      margin: 19px 0 8px;
+      color: var(--slate);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .input-wrap {
+      position: relative;
+    }
+
+    input {
+      width: 100%;
+      height: 51px;
+      padding: 0 15px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      outline: none;
+      background: #fbfdfe;
+      color: var(--slate);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      transition:
+        border-color .25s ease,
+        box-shadow .25s ease,
+        background .25s ease;
+    }
+
+    input::placeholder {
+      color: #a2afb4;
+    }
+
+    input:hover {
+      border-color: rgba(8,190,211,.45);
+    }
+
+    input:focus {
+      border-color: var(--cyan);
+      background: white;
+      box-shadow: 0 0 0 4px rgba(8,190,211,.11);
+    }
+
+    button {
+      width: 100%;
+      height: 52px;
+      margin-top: 27px;
+      border: 0;
+      border-radius: 10px;
+      background: linear-gradient(110deg, var(--cyan), var(--teal));
+      color: white;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 9px 22px rgba(8,190,211,.19);
+      transition:
+        transform .3s var(--ease),
+        box-shadow .3s ease,
+        filter .3s ease;
+    }
+
+    button:hover:not(:disabled) {
+      transform: translateY(-3px);
+      box-shadow: 0 13px 27px rgba(8,190,211,.27);
+      filter: brightness(1.04);
+    }
+
+    button:active:not(:disabled) {
+      transform: translateY(-1px);
+    }
+
+    button:disabled {
+      opacity: .65;
+      cursor: wait;
+      box-shadow: none;
+    }
+
+    #mensagem {
+      min-height: 20px;
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    #mensagem.sucesso {
+      color: #16845c;
+    }
+
+    #mensagem.erro {
+      color: #c34d4d;
+    }
+
+    .footer {
+      margin-top: 30px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      color: #91a0a5;
+      font-size: 11px;
+      text-align: center;
+    }
+
+    .footer strong {
+      color: var(--teal);
+      font-weight: 600;
+    }
+
+    @keyframes cardEnter {
+      from {
+        opacity: 0;
+        transform: translateY(24px) scale(.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(18px);
+      }
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 18px;
+      }
+
+      .card {
+        padding: 30px 24px;
+        border-radius: 18px;
+      }
+
+      .brand {
+        margin-bottom: 30px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="card">
+
+      <div class="brand-name">CLÍNICA <span>ZENITH</span></div>
+    </div>
+
+    <div class="eyebrow">Segurança da conta</div>
+
+    <h1>Crie uma nova senha</h1>
+
+    <p class="description">
+      Estamos quase lá. Escolha uma nova senha para recuperar o acesso à sua conta.
+    </p>
+
+    <form id="form">
+      <label for="senha">Nova senha</label>
+      <div class="input-wrap">
+        <input
+          id="senha"
+          type="password"
+          minlength="8"
+          maxlength="72"
+          placeholder="Digite sua nova senha"
+          autocomplete="new-password"
+          required
+        >
+      </div>
+
+      <label for="confirmacao">Confirme sua senha</label>
+      <div class="input-wrap">
+        <input
+          id="confirmacao"
+          type="password"
+          minlength="8"
+          maxlength="72"
+          placeholder="Digite novamente sua senha"
+          autocomplete="new-password"
+          required
+        >
+      </div>
+
+      <button id="botao" type="submit">
+        Salvar nova senha
+      </button>
+    </form>
+
+    <div id="mensagem" role="status" aria-live="polite"></div>
+
+    <div class="footer">
+      © Clínica <strong>Zenith</strong> · Cuidado em cada detalhe
+    </div>
+  </main>
+
+  <script>
+    const form = document.getElementById('form');
+    const mensagem = document.getElementById('mensagem');
+    const botao = document.getElementById('botao');
+    const token = new URLSearchParams(location.search).get('token');
+
+    function exibirMensagem(texto, tipo = '') {
+      mensagem.textContent = texto;
+      mensagem.className = tipo;
+    }
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+
+      const senha = document.getElementById('senha').value;
+      const confirmacao = document.getElementById('confirmacao').value;
+
+      if (!token) {
+        exibirMensagem('Link inválido ou ausente.', 'erro');
+        return;
+      }
+
+      if (senha.length < 8 || senha.length > 72) {
+        exibirMensagem('A senha deve ter entre 8 e 72 caracteres.', 'erro');
+        return;
+      }
+
+      if (senha !== confirmacao) {
+        exibirMensagem('As senhas não coincidem.', 'erro');
+        return;
+      }
+
+      botao.disabled = true;
+      exibirMensagem('Salvando sua nova senha...');
+
+      try {
+        const resposta = await fetch('/api/auth/redefinir-senha', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ token, senha })
+        });
+
+        const dados = await resposta.json();
+
+        if (!resposta.ok) {
+          throw new Error(
+            dados.erro === 'token_expirado'
+              ? 'Este link expirou ou já foi utilizado. Solicite outro.'
+              : 'Não foi possível alterar sua senha.'
+          );
+        }
+
+        form.hidden = true;
+        exibirMensagem(
+          'Senha alterada com sucesso! Você já pode entrar na sua conta.',
+          'sucesso'
+        );
+      } catch (erro) {
+        exibirMensagem(erro.message, 'erro');
+      } finally {
+        botao.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

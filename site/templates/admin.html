@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Painel | Zenith — Clínica Neurológica</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../static/css/style.css?v=2">
+  <link rel="stylesheet" href="../static/css/app.css">
+  <script src="../static/js/main.js" defer></script>
+  <script src="../static/js/zenith-app.js" defer></script>
+  <script src="../static/js/admin.js" defer></script>
+</head>
+<body class="contact-page">
+
+  <header class="site-header">
+    <a class="brand" href="../index.html" aria-label="Zenith — página inicial">
+      <img src="../static/img/logo.png" alt="Zenith Clínica Neurológica">
+    </a>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menu" aria-controls="navigation" aria-expanded="false"><span></span><span></span></button>
+    <nav class="navigation" id="navigation" aria-label="Navegação principal">
+      <a class="nav-link" href="../index.html">Site</a>
+      <a class="nav-link active" href="admin.html" aria-current="page">Painel</a>
+      <a class="nav-link nav-contact" href="#" id="zSair" hidden>Sair</a>
+    </nav>
+  </header>
+
+  <main class="app-main" id="conteudo">
+    <div id="zAuth" hidden></div>
+
+    <div id="zPainel" hidden>
+      <div class="app-head"><h1>Painel da <em>clínica.</em></h1></div>
+
+      <div class="z-tabs" role="tablist">
+        <button class="z-tab on" data-t="agenda" type="button">Agenda</button>
+        <button class="z-tab" data-t="precos" type="button">Preços</button>
+        <button class="z-tab" data-t="financeiro" type="button">Financeiro</button>
+        <button class="z-tab" data-t="pacientes" type="button">Pacientes</button>
+        <button class="z-tab" data-t="contatos" type="button">Contatos</button>
+      </div>
+
+      <!-- AGENDA -->
+      <section data-aba="agenda">
+        <div class="z-toolbar">
+          <div class="form-field"><label for="agDe">De</label><input id="agDe" type="date"></div>
+          <div class="form-field"><label for="agAte">Até</label><input id="agAte" type="date"></div>
+          <button class="z-btn" id="agFiltrar" type="button">Filtrar</button>
+          <button class="z-btn ghost" id="agNovoBtn" type="button">+ Novo agendamento</button>
+        </div>
+
+        <div class="z-card" id="agNovo" hidden style="margin-bottom:20px">
+          <h3>Novo agendamento</h3>
+          <p class="z-sub">O valor é o preço vigente do serviço, a menos que você informe outro.</p>
+          <div class="form-grid">
+            <div class="form-field"><label for="naNome">Paciente *</label><input id="naNome"></div>
+            <div class="form-field"><label for="naTel">WhatsApp *</label><input id="naTel" type="tel"></div>
+            <div class="form-field"><label for="naServ">Atendimento *</label><select id="naServ"></select></div>
+            <div class="form-field"><label for="naValor">Valor (opcional)</label><input id="naValor" inputmode="decimal" placeholder="Preço do serviço"></div>
+            <div class="form-field"><label for="naData">Data *</label><input id="naData" type="date"></div>
+            <div class="form-field"><label for="naHora">Horário *</label><input id="naHora" type="time"></div>
+          </div>
+          <div class="z-row" style="margin-top:18px"><button class="z-btn" id="naSalvar" type="button">Salvar</button><button class="z-btn ghost" id="naFechar" type="button">Fechar</button></div>
+          <div class="z-msg" id="naMsg"></div>
+        </div>
+
+        <div class="z-table-wrap"><table class="z-table">
+          <thead><tr><th>Data</th><th>Hora</th><th>Paciente</th><th>Atendimento</th><th>Valor</th><th>Status</th><th>Pago</th><th>Forma</th><th></th></tr></thead>
+          <tbody id="agLinhas"></tbody></table></div>
+      </section>
+
+      <!-- PREÇOS -->
+      <section data-aba="precos" hidden>
+        <p class="z-sub">O serviço só aparece no site com preço definido e “disponível” marcado. Alterar preço não muda agendamentos já feitos.</p>
+        <div class="z-table-wrap"><table class="z-table">
+          <thead><tr><th>Serviço</th><th>Preço (R$)</th><th>Descrição</th><th>Disponível</th><th></th></tr></thead>
+          <tbody id="prLinhas"></tbody></table></div>
+        <div class="z-row" style="margin-top:18px">
+          <button class="z-btn ghost" id="prAdd" type="button">+ Novo serviço</button>
+          <button class="z-btn" id="prSalvar" type="button">Salvar alterações</button>
+          <button class="z-btn ghost" id="prAplicar" type="button" title="Preenche agendamentos que ficaram sem valor">Aplicar preço a agendamentos sem valor</button>
+        </div>
+        <div class="z-msg" id="prMsg"></div>
+      </section>
+
+      <!-- FINANCEIRO -->
+      <section data-aba="financeiro" hidden>
+        <div class="z-toolbar">
+          <div class="form-field"><label for="fiDe">De</label><input id="fiDe" type="date"></div>
+          <div class="form-field"><label for="fiAte">Até</label><input id="fiAte" type="date"></div>
+          <button class="z-btn" id="fiFiltrar" type="button">Atualizar</button>
+        </div>
+        <div class="z-stats" id="fiStats"></div>
+
+        <div class="z-card">
+          <h3>Lançar despesa</h3>
+          <div class="form-grid" style="margin-top:14px">
+            <div class="form-field"><label for="dsDesc">Descrição *</label><input id="dsDesc"></div>
+            <div class="form-field"><label for="dsCat">Categoria</label><input id="dsCat" placeholder="Aluguel, material…"></div>
+            <div class="form-field"><label for="dsValor">Valor (R$) *</label><input id="dsValor" inputmode="decimal"></div>
+            <div class="form-field"><label for="dsData">Data *</label><input id="dsData" type="date"></div>
+          </div>
+          <button class="z-btn" id="dsSalvar" type="button" style="margin-top:18px">Adicionar despesa</button>
+          <div class="z-msg" id="dsMsg"></div>
+        </div>
+        <div class="z-table-wrap" style="margin-top:22px"><table class="z-table">
+          <thead><tr><th>Data</th><th>Descrição</th><th>Categoria</th><th>Valor</th><th></th></tr></thead>
+          <tbody id="dsLinhas"></tbody></table></div>
+      </section>
+
+      <!-- PACIENTES -->
+      <section data-aba="pacientes" hidden>
+        <div class="z-table-wrap"><table class="z-table">
+          <thead><tr><th>Paciente</th><th>WhatsApp</th><th>Agend.</th><th>Realizadas</th><th>Cancel.</th><th>Faltas</th><th>Última</th><th>Total</th></tr></thead>
+          <tbody id="paLinhas"></tbody></table></div>
+      </section>
+
+      <!-- CONTATOS -->
+      <section data-aba="contatos" hidden>
+        <div class="z-table-wrap"><table class="z-table">
+          <thead><tr><th>Recebido</th><th>Nome</th><th>Telefone</th><th>E-mail</th><th>Motivo</th><th>Atendido</th></tr></thead>
+          <tbody id="coLinhas"></tbody></table></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <a class="brand" href="../index.html" aria-label="Zenith — página inicial"><img src="../static/img/logo.png" alt="Zenith Clínica Neurológica"></a>
+    <span>© <span id="year"></span> Zenith Clínica Neurológica</span>
+    <a href="#conteudo">Voltar ao topo ↑</a>
+  </footer>
+</body>
+</html>
