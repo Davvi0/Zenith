@@ -19,7 +19,7 @@ app.use('/api/admin', require('./routes/admin'));
 app.use('/api', (req, res) => res.status(404).json({ erro: 'nao_encontrado' }));
 
 // O próprio servidor entrega o site (../site): abra http://localhost:3000
-app.use(express.static(path.join(__dirname, '..', '..', 'site')));
+app.use(express.static(path.join(__dirname, '..', 'site')));
 
 // Erros: não vaza detalhes do banco para o navegador
 app.use((err, req, res, next) => {

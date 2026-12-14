@@ -149,6 +149,22 @@ CREATE TABLE IF NOT EXISTS contatos (
 ) ENGINE = InnoDB;
 
 
+-- ---------------------------------------------------------------------
+-- 7) recuperacao_senhas  (links de "esqueci minha senha"; guarda só o hash)
+-- ---------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS recuperacao_senhas (
+    id           BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    user_id      CHAR(36)     NOT NULL,
+    token_hash   CHAR(64)     NOT NULL,
+    expira_em    DATETIME     NOT NULL,
+    utilizado    TINYINT(1)   NOT NULL DEFAULT 0,
+    PRIMARY KEY (id),
+    UNIQUE KEY recuperacao_token_uk (token_hash),
+    KEY recuperacao_user_idx (user_id),
+    CONSTRAINT recuperacao_user_fk FOREIGN KEY (user_id) REFERENCES usuarios (id) ON DELETE CASCADE
+) ENGINE = InnoDB;
+
+
 -- =====================================================================
 -- GATILHOS
 -- (o cliente mysql precisa do DELIMITER; no Workbench/phpMyAdmin rode o
